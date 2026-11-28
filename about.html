@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>このサイトについて | カランの音</title>
+<meta name="description" content="パブゲーム学習ノート「カランの音」について。リンク集とお問い合わせフォームです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#14213D;
+    --navy-deep:#0D1730;
+    --lane:#3667E0;
+    --lane-light:#6E93F2;
+    --pin:#FF4FA0;
+    --pin-soft:#FFD1E8;
+    --cream:#FFF6EA;
+    --gold:#F2A93B;
+    --ink:#14213D;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'M PLUS Rounded 1c', sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.8;
+  }
+  a{color:inherit; text-decoration:none;}
+  button{font-family:inherit;}
+  .mono{font-family:'JetBrains Mono', monospace;}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky; top:0; z-index:100;
+    background:rgba(20,33,61,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:3px solid var(--pin);
+  }
+  .nav-wrap{
+    max-width:1120px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 24px;
+  }
+  .logo{
+    color:var(--cream);
+    font-weight:800;
+    font-size:1.3rem;
+    letter-spacing:.04em;
+    display:flex; align-items:center; gap:10px;
+  }
+  .logo-pin{
+    width:20px;height:26px;
+    background:var(--cream);
+    border-radius:60% 60% 50% 50%/70% 70% 40% 40%;
+    position:relative;
+    flex-shrink:0;
+  }
+  .logo-pin::after{
+    content:"";
+    position:absolute; top:38%; left:50%;
+    width:60%; height:3px;
+    background:var(--pin);
+    transform:translateX(-50%);
+  }
+  nav ul{ display:flex; gap:28px; list-style:none; }
+  nav a{
+    color:var(--pin-soft);
+    font-weight:500;
+    font-size:.92rem;
+    position:relative;
+    padding-bottom:4px;
+  }
+  nav a.current{ color:var(--cream); }
+  nav a::after{
+    content:"";
+    position:absolute; left:0; bottom:0;
+    width:0; height:2px;
+    background:linear-gradient(90deg,var(--lane-light),var(--pin));
+    transition:width .25s ease;
+  }
+  nav a:hover::after, nav a.current::after{ width:100%; }
+
+  /* ---------- Page header ---------- */
+  .page-hero{
+    position:relative;
+    background:var(--navy-deep);
+    color:var(--cream);
+    padding:64px 24px 44px;
+    overflow:hidden;
+  }
+  .carpet-pattern{
+    position:absolute; inset:0;
+    opacity:.14;
+    pointer-events:none;
+  }
+  .page-hero-inner{
+    position:relative; z-index:2;
+    max-width:800px; margin:0 auto;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:.78rem;
+    letter-spacing:.16em;
+    color:var(--gold);
+    border:1px solid rgba(242,169,60,.5);
+    padding:6px 14px;
+    border-radius:100px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{ content:"●"; color:var(--pin); font-size:.6rem; }
+  h1.page-title{
+    font-size:clamp(2rem, 5vw, 2.8rem);
+    font-weight:800;
+    margin-bottom:12px;
+  }
+  .page-sub{
+    color:rgba(255,246,234,.75);
+    font-size:.98rem;
+    max-width:520px;
+  }
+
+  /* ---------- Main ---------- */
+  main{ padding:56px 24px 100px; }
+  .about-wrap{ max-width:860px; margin:0 auto; }
+
+  .group-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:.76rem;
+    letter-spacing:.14em;
+    color:var(--lane);
+    margin:0 0 14px;
+    display:flex; align-items:center; gap:12px;
+  }
+  .group-label::after{
+    content:"";
+    flex:1; height:1px;
+    background:linear-gradient(90deg, rgba(54,103,224,.35), transparent);
+  }
+
+  /* ---------- Link cards ---------- */
+  .link-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(250px, 1fr));
+    gap:16px;
+    margin-bottom:44px;
+  }
+  .link-card{
+    display:flex; align-items:center; gap:14px;
+    background:#fff;
+    border:2px solid transparent;
+    border-radius:14px;
+    padding:16px 18px;
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .link-card:hover{ border-color:var(--pin); transform:translateY(-3px); }
+  .link-icon{
+    width:46px; height:46px; flex-shrink:0;
+    border-radius:12px;
+    background:linear-gradient(135deg, rgba(54,103,224,.16), rgba(255,79,160,.16));
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.4rem;
+  }
+  .link-text{ flex:1; min-width:0; }
+  .link-name{
+    display:block;
+    font-size:.95rem; font-weight:700;
+    color:var(--navy);
+    line-height:1.4;
+  }
+  .link-desc{
+    display:block;
+    font-size:.76rem;
+    color:#7a8499;
+    line-height:1.5;
+    margin-top:2px;
+  }
+  .link-arrow{
+    color:var(--pin);
+    font-size:1.2rem;
+    transition:transform .18s ease;
+  }
+  .link-card:hover .link-arrow{ transform:translateX(4px); }
+
+  /* ---------- Form ---------- */
+  .form-card{
+    background:var(--navy);
+    border-radius:18px;
+    padding:32px 30px 34px;
+    color:var(--cream);
+    position:relative;
+    overflow:hidden;
+  }
+  .form-card::before{
+    content:"";
+    position:absolute; top:-40%; right:-15%;
+    width:260px; height:260px;
+    background:radial-gradient(circle, rgba(255,79,160,.3), transparent 70%);
+    pointer-events:none;
+  }
+  .form-card > *{ position:relative; z-index:1; }
+  .form-intro{
+    font-size:.9rem;
+    color:rgba(255,246,234,.8);
+    margin-bottom:24px;
+  }
+  .form-group{ margin-bottom:18px; }
+  .form-label{
+    display:block;
+    font-size:.82rem;
+    font-weight:700;
+    color:var(--pin-soft);
+    margin-bottom:6px;
+  }
+  .required{ color:var(--pin); font-style:normal; }
+  .form-input, .form-textarea{
+    width:100%;
+    background:rgba(13,23,48,.7);
+    border:1.5px solid rgba(255,246,234,.22);
+    border-radius:10px;
+    color:var(--cream);
+    font-family:inherit;
+    font-size:.95rem;
+    padding:12px 14px;
+    outline:none;
+    transition:border-color .2s ease, box-shadow .2s ease;
+  }
+  .form-input::placeholder, .form-textarea::placeholder{ color:rgba(255,246,234,.35); }
+  .form-input:focus, .form-textarea:focus{
+    border-color:var(--lane-light);
+    box-shadow:0 0 0 3px rgba(110,147,242,.25);
+  }
+  .form-textarea{ resize:vertical; min-height:150px; }
+  .field-error{
+    display:block;
+    font-size:.76rem;
+    color:#ff9cc6;
+    margin-top:5px;
+  }
+  .form-submit{
+    display:inline-flex; align-items:center; gap:8px;
+    background:linear-gradient(120deg, var(--pin), #FF7EBB);
+    color:var(--navy-deep);
+    border:none;
+    border-radius:100px;
+    font-weight:800;
+    font-size:.95rem;
+    padding:13px 30px;
+    cursor:pointer;
+    box-shadow:0 10px 24px -8px rgba(255,79,160,.6);
+    transition:transform .18s ease;
+    margin-top:6px;
+  }
+  .form-submit:hover{ transform:translateY(-2px); }
+  .form-submit:disabled{ opacity:.55; cursor:not-allowed; transform:none; }
+
+  .form-success{
+    background:rgba(54,103,224,.25);
+    border:1px solid var(--lane-light);
+    border-radius:10px;
+    padding:16px 20px;
+    text-align:center;
+    margin-bottom:20px;
+    font-size:.92rem;
+  }
+  .form-success-icon{ display:block; color:var(--gold); font-size:1.2rem; margin-bottom:6px; }
+  .form-error-global{
+    background:rgba(255,79,160,.15);
+    border:1px solid rgba(255,79,160,.5);
+    border-radius:10px;
+    padding:12px 16px;
+    color:#ff9cc6;
+    font-size:.88rem;
+    margin-bottom:16px;
+  }
+
+  .back-link{
+    display:inline-flex; align-items:center; gap:6px;
+    margin-top:36px;
+    color:var(--lane);
+    font-weight:700;
+    font-size:.9rem;
+  }
+  .back-link:hover{ color:var(--pin); }
+
+  @media (max-width: 560px){
+    nav ul{ display:none; }
+    .link-grid{ grid-template-columns:1fr; }
+    .form-card{ padding:26px 20px 28px; }
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--navy-deep);
+    color:rgba(255,246,234,.6);
+    padding:48px 24px 32px;
+  }
+  .footer-inner{
+    max-width:1120px; margin:0 auto;
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:20px;
+  }
+  .footer-nav{ display:flex; gap:22px; list-style:none; flex-wrap:wrap; }
+  .footer-nav a{ font-size:.85rem; color:rgba(255,246,234,.7); }
+  .footer-nav a:hover{ color:var(--pin-soft); }
+  .footer-small{ font-family:'JetBrains Mono', monospace; font-size:.72rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <a href="index.html" class="logo"><span class="logo-pin"></span>カランの音</a>
+    <nav>
+      <ul>
+        <li><a href="index.html">TOP</a></li>
+        <li><a href="blog.html">日記</a></li>
+        <li><a href="gallery.html">ギャラリー</a></li>
+        <li><a href="about.html" class="current">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <svg class="carpet-pattern" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="carpet" width="80" height="80" patternUnits="userSpaceOnUse">
+        <path d="M0 40 Q20 0 40 40 T80 40" stroke="#FF4FA0" stroke-width="3" fill="none"/>
+        <path d="M0 60 Q20 20 40 60 T80 60" stroke="#6E93F2" stroke-width="3" fill="none"/>
+        <circle cx="10" cy="10" r="3" fill="#F2A93B"/>
+        <circle cx="60" cy="70" r="3" fill="#FF4FA0"/>
+      </pattern>
+    </defs>
+    <rect width="400" height="400" fill="url(#carpet)"/>
+  </svg>
+  <div class="page-hero-inner">
+    <span class="eyebrow">LINKS &amp; CONTACT</span>
+    <h1 class="page-title">このサイトについて</h1>
+    <p class="page-sub">パブゲームのルールや得点の仕組みをまとめる個人の学習ノートです。ご連絡は以下のSNSかフォームからお願いします。</p>
+  </div>
+</section>
+
+<main>
+  <div class="about-wrap">
+
+    <p class="group-label">漫画・イラスト掲載サイト</p>
+    <div class="link-grid">
+      <a class="link-card" href="https://rookie.shonenjump.com/users/14728546961183734555" target="_blank" rel="noopener">
+        <div class="link-icon">📚</div>
+        <div class="link-text">
+          <span class="link-name">ジャンプルーキー</span>
+          <span class="link-desc">オリジナル漫画を掲載中</span>
+        </div>
+        <span class="link-arrow">›</span>
+      </a>
+      <a class="link-card" href="https://www.pixiv.net/users/105728284" target="_blank" rel="noopener">
+        <div class="link-icon">🎨</div>
+        <div class="link-text">
+          <span class="link-name">Pixiv</span>
+          <span class="link-desc">二次創作はこちらに掲載</span>
+        </div>
+        <span class="link-arrow">›</span>
+      </a>
+    </div>
+
+    <p class="group-label">SNS・その他</p>
+    <div class="link-grid">
+      <a class="link-card" href="https://bsky.app/profile/azaleaazalea88.bsky.social" target="_blank" rel="noopener">
+        <div class="link-icon">🦋</div>
+        <div class="link-text">
+          <span class="link-name">Bluesky</span>
+          <span class="link-desc">近況・作品のお知らせ</span>
+        </div>
+        <span class="link-arrow">›</span>
+      </a>
+      <a class="link-card" href="https://www.youtube.com/@LilyPopins0512" target="_blank" rel="noopener">
+        <div class="link-icon">🎬</div>
+        <div class="link-text">
+          <span class="link-name">YouTube（リリポピ）</span>
+          <span class="link-desc">動画チャンネル</span>
+        </div>
+        <span class="link-arrow">›</span>
+      </a>
+      <a class="link-card" href="https://lilipopi.github.io/lilypopins/" target="_blank" rel="noopener">
+        <div class="link-icon">🌸</div>
+        <div class="link-text">
+          <span class="link-name">リリポピのホームページ</span>
+          <span class="link-desc">別サイト</span>
+        </div>
+        <span class="link-arrow">›</span>
+      </a>
+    </div>
+
+    <p class="group-label">Azalea72のホームページ</p>
+    <div class="link-grid">
+      <a class="link-card" href="https://azaleacreativeroom888.github.io/storyreviewazalea/" target="_blank" rel="noopener">
+        <div class="link-icon">📖</div>
+        <div class="link-text">
+          <span class="link-name">書評サイト</span>
+          <span class="link-desc">本・アニメ・映画・ゲーム・小説の備忘録</span>
+        </div>
+        <span class="link-arrow">›</span>
+      </a>
+      <a class="link-card" href="https://azaleacreativeroom888.github.io/fan-english/" target="_blank" rel="noopener">
+        <div class="link-icon">🍔</div>
+        <div class="link-text">
+          <span class="link-name">英語サイト（English Site）</span>
+          <span class="link-desc">英語話者と英語学習者に向けたサイト</span>
+        </div>
+        <span class="link-arrow">›</span>
+      </a>
+      <a class="link-card" href="https://azaleacreativeroom888.github.io/fan-watercolor/" target="_blank" rel="noopener">
+        <div class="link-icon">☁️</div>
+        <div class="link-text">
+          <span class="link-name">水彩画サイト</span>
+          <span class="link-desc">水彩画掲載</span>
+        </div>
+        <span class="link-arrow">›</span>
+      </a>
+    </div>
+
+    <p class="group-label">お問い合わせフォーム</p>
+    <div class="form-card">
+      <p class="form-intro">ご質問・ご感想などはこちらからどうぞ。<br>Gmailで受け取り、返信いたします。</p>
+
+      <div data-fs-success class="form-success" style="display:none;">
+        <span class="form-success-icon">✦</span>
+        <p>メッセージを送信しました。ありがとうございます！</p>
+      </div>
+
+      <div data-fs-error class="form-error-global" style="display:none;"></div>
+
+      <form id="contact-form" action="https://formspree.io/f/maqvpvoz" method="POST">
+        <div class="form-group">
+          <label class="form-label" for="name">お名前</label>
+          <input class="form-input" type="text" id="name" name="name" placeholder="お名前" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="email">メールアドレス <span class="required">*</span></label>
+          <input class="form-input" type="email" id="email" name="email" data-fs-field placeholder="example@email.com" required>
+          <span data-fs-error="email" class="field-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="message">メッセージ <span class="required">*</span></label>
+          <textarea class="form-textarea" id="message" name="message" data-fs-field placeholder="メッセージを入力してください…" rows="6" required></textarea>
+          <span data-fs-error="message" class="field-error"></span>
+        </div>
+
+        <button class="form-submit" type="submit" data-fs-submit-btn>
+          <span class="submit-icon">📮</span> 送信する
+        </button>
+      </form>
+    </div>
+
+    <a class="back-link" href="index.html">← トップページに戻る</a>
+
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <ul class="footer-nav">
+      <li><a href="index.html">TOP</a></li>
+      <li><a href="blog.html">日記</a></li>
+      <li><a href="gallery.html">ギャラリー</a></li>
+      <li><a href="about.html">このサイトについて</a></li>
+    </ul>
+    <span class="footer-small mono">© カランの音 — Pub Games Study Notes</span>
+  </div>
+</footer>
+
+<script>
+  window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+  formspree('initForm', { formElement: '#contact-form', formId: 'maqvpvoz' });
+</script>
+<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+
+</body>
+</html>
